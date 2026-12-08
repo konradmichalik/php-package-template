@@ -1,0 +1,73 @@
+[% set ns = php_namespace | replace('\\', '\\\\') -%]
+{
+	"name": "[[ composer_name ]]",
+	"description": "[[ description | replace('"', '\\"') ]]",
+	"license": "[[ license ]]",
+	"type": "library",
+	"authors": [
+		{
+			"name": "[[ author_name ]]",
+			"email": "[[ author_email ]]",
+			"role": "Maintainer"
+		}
+	],
+	"require": {
+		"php": "[[ php_constraint ]]"
+	},
+	"require-dev": {
+		"armin/editorconfig-cli": "^2.2.1",
+		"ergebnis/composer-normalize": "^2.59.0",
+[% if cgl %]		"konradmichalik/php-cs-fixer-preset": "^0.4.0",
+[% endif %]		"phpstan/phpstan": "^2.4.0",
+		"phpstan/phpstan-phpunit": "^1.0 || ^2.0",
+		"phpunit/phpunit": "^11.0 || ^12.0 || ^13.0"[% if rector %],
+		"rector/rector": "^2.9.3"[% endif %]
+	},
+	"autoload": {
+		"psr-4": {
+			"[[ ns ]]\\": "src"
+		}
+	},
+	"autoload-dev": {
+		"psr-4": {
+			"[[ ns ]]\\Tests\\": "tests"
+		}
+	},
+	"config": {
+		"allow-plugins": {
+			"ergebnis/composer-normalize": true
+		},
+		"platform": {
+			"php": "[[ php_min ]]"
+		},
+		"sort-packages": true
+	},
+	"scripts": {
+		"fix": [
+			"@fix:composer",
+			"@fix:editorconfig"[% if cgl %],
+			"@fix:php"[% endif %]
+		],
+		"fix:composer": "@composer normalize",
+		"fix:editorconfig": "@lint:editorconfig --fix",
+[% if cgl %]		"fix:php": "php-cs-fixer fix",
+[% endif %]		"lint": [
+			"@lint:composer",
+			"@lint:editorconfig"[% if cgl %],
+			"@lint:php"[% endif %]
+		],
+		"lint:composer": "@fix:composer --dry-run",
+		"lint:editorconfig": "ec --git-only",
+[% if cgl %]		"lint:php": "@fix:php --dry-run",
+[% endif %][% if rector %]		"migration": [
+			"@migration:rector"
+		],
+		"migration:rector": "rector process -c rector.php",
+[% endif %]		"sca": [
+			"@sca:php"
+		],
+		"sca:php": "phpstan analyse --memory-limit=2G",
+		"test": "@test:coverage --no-coverage",
+		"test:coverage": "XDEBUG_MODE=coverage phpunit -c phpunit.xml"
+	}
+}

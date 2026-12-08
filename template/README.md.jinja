@@ -1,0 +1,49 @@
+<div align="center">
+
+# [[ package_name ]]
+
+[![Latest Version](https://img.shields.io/packagist/v/[[ composer_name ]]?label=version&logo=packagist)](https://packagist.org/packages/[[ composer_name ]])
+[![Supported PHP Versions](https://img.shields.io/packagist/dependency-v/[[ composer_name ]]/php?logo=php)](https://packagist.org/packages/[[ composer_name ]])
+[![Coverage](https://coveralls.io/repos/github/[[ vendor ]]/[[ package_name ]]/badge.svg?branch=main)](https://coveralls.io/github/[[ vendor ]]/[[ package_name ]])
+[% if cgl -%]
+[![CGL](https://img.shields.io/github/actions/workflow/status/[[ vendor ]]/[[ package_name ]]/cgl.yml?label=cgl&logo=github)](https://github.com/[[ vendor ]]/[[ package_name ]]/actions/workflows/cgl.yml)
+[% endif -%]
+[![Tests](https://img.shields.io/github/actions/workflow/status/[[ vendor ]]/[[ package_name ]]/tests.yml?label=tests&logo=github)](https://github.com/[[ vendor ]]/[[ package_name ]]/actions/workflows/tests.yml)
+[![License](https://img.shields.io/packagist/l/[[ composer_name ]])](LICENSE.md)
+
+</div>
+
+[[ description ]]
+
+Why does this package exist? In two to four sentences: what was missing, why the obvious alternative falls short, and what this package does instead.
+
+## ✨ Features
+
+* Feature one
+* Feature two
+
+## 🔥 Installation
+
+### Requirements
+
+* PHP [% for v in php_versions %][[ v ]][% if loop.revindex == 2 %], or [% elif not loop.last %], [% endif %][% endfor %]
+
+### Composer
+
+```bash
+composer require [[ composer_name ]]
+```
+
+## 🚀 Quick start
+
+```php
+// The shortest working example, with real class names from a plausible project.
+```
+
+## 🧑‍💻 Contributing
+
+Please have a look at [`CONTRIBUTING.md`](CONTRIBUTING.md).
+
+## ⭐ License
+
+This project is licensed under [[ license ]], see [`LICENSE.md`](LICENSE.md).

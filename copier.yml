@@ -1,0 +1,140 @@
+# Copier template for Konrad Michalik's PHP packages (libraries, PHPStan and Composer plugins).
+# TYPO3 extensions use konradmichalik/typo3-extension-template instead.
+# Usage: see README.md. Conventions: see CONVENTIONS.md.
+
+_min_copier_version: "9.6.0"
+_subdirectory: template
+_templates_suffix: .jinja
+_answers_file: .copier-answers.yml
+
+# Custom delimiters, so GitHub Actions expressions (${{ ... }}) never collide with Jinja.
+_envops:
+  block_start_string: "[%"
+  block_end_string: "%]"
+  variable_start_string: "[["
+  variable_end_string: "]]"
+  comment_start_string: "[#"
+  comment_end_string: "#]"
+  keep_trailing_newline: true
+
+# Project text and code. Copier creates them on the first run but never touches them again.
+_skip_if_exists:
+  - src/**
+  - tests/**
+  - docs/**
+  - AGENTS.md
+  - CLAUDE.md
+  - README.md
+  - CONTRIBUTING.md
+
+# Scaffolding for a new package. Only `copier copy` creates it.
+_exclude:
+  - "[% if _copier_operation == 'update' %]src/.gitkeep[% endif %]"
+  - "[% if _copier_operation == 'update' %]tests/.gitkeep[% endif %]"
+
+_message_after_copy: |
+  Done. Next steps:
+
+    1. git init -b main (EditorConfig lint only checks files known to git)
+    2. composer install
+    3. composer lint && composer sca && composer test
+    4. Fill in AGENTS.md (project overview and structure)
+    5. Review `git diff` (existing repos: restore project-specific content)
+
+  Later: `copier update` pulls template changes into this repo.
+
+# --- Identity -------------------------------------------------------------
+
+package_name:
+  type: str
+  help: Repository and package name without vendor
+  placeholder: php-example
+  validator: >-
+    [% if package_name != package_name.lower() or not package_name.replace('-', '').isalnum() %]
+    Use lowercase letters, digits and hyphens (e.g. php-example).
+    [% endif %]
+
+vendor:
+  type: str
+  help: Composer vendor / GitHub owner
+  default: konradmichalik
+
+composer_name:
+  type: str
+  help: Composer package name
+  default: "[[ vendor ]]/[[ package_name ]]"
+
+php_namespace:
+  type: str
+  help: PHP root namespace (single backslashes)
+  default: >-
+    KonradMichalik\[[ package_name.split('-') | map('capitalize') | join('') ]]
+
+description:
+  type: str
+  help: One-sentence description (README, composer.json)
+
+license:
+  type: str
+  help: SPDX license identifier
+  default: GPL-3.0-or-later
+  choices: [GPL-3.0-or-later, GPL-2.0-or-later, MIT]
+
+author_name:
+  type: str
+  default: Konrad Michalik
+
+author_email:
+  type: str
+  default: hej@konradmichalik.dev
+
+copyright_year:
+  type: int
+  help: First year of copyright (keep on updates)
+  default: 2026
+
+# --- Compatibility --------------------------------------------------------
+
+php_min:
+  type: str
+  help: Lowest supported PHP version
+  default: "8.2"
+  choices: ["8.1", "8.2", "8.3", "8.4", "8.5"]
+
+php_max:
+  type: str
+  help: Highest supported PHP version
+  default: "8.6"
+  when: false
+
+# --- Features -------------------------------------------------------------
+
+cgl:
+  type: bool
+  help: PHP CS Fixer and the CGL workflow? Turn off only if the package brings its own setup
+  default: true
+
+rector:
+  type: bool
+  help: Rector config and migration script?
+  default: true
+
+own_tests:
+  type: bool
+  help: Keeps its own tests workflow (extra matrix, Coveralls, Phar, Docker) instead of the reusable one?
+  default: false
+
+# --- Derived values (not asked) ------------------------------------------
+# Everything below is recomputed on every render from the answers above.
+
+php_versions:
+  type: json
+  when: false
+  default: >-
+    [% set all = ['8.1', '8.2', '8.3', '8.4', '8.5', '8.6'] %][[ all[all.index(php_min):all.index(php_max) + 1] | tojson ]]
+
+php_constraint:
+  type: str
+  when: false
+  default: >-
+    [% for v in php_versions %]~[[ v ]].0[% if not loop.last %] || [% endif %][% endfor %]
