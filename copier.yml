@@ -59,6 +59,11 @@ vendor:
   help: Composer vendor / GitHub owner
   default: konradmichalik
 
+maintainer:
+  type: str
+  help: GitHub user for CODEOWNERS and as assignee of new issues (a user, not an organization)
+  default: konradmichalik
+
 composer_name:
   type: str
   help: Composer package name

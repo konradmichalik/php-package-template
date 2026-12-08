@@ -25,7 +25,8 @@ Pull later changes into an existing package with `copier update`.
 
 | Answer | Effect |
 |--------|--------|
-| `package_name`, `vendor`, `php_namespace`, `description` | Identity, README, `composer.json` |
+| `package_name`, `vendor`, `php_namespace`, `description` | Identity, README, `composer.json`. `vendor` is also the GitHub owner in README and workflow URLs |
+| `maintainer` | GitHub user in `CODEOWNERS` and as assignee in the issue templates, an organization is not valid there |
 | `license` | `GPL-3.0-or-later`, `GPL-2.0-or-later` or `MIT`, renders the matching `LICENSE.md` |
 | `php_min`, `php_max` | Lowest and highest supported PHP version |
 | `cgl` | `false` drops PHP CS Fixer and the CGL workflow |
