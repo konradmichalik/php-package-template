@@ -14,6 +14,7 @@ For a repository with `.copier-answers.yml`: branch `chore/template-<version>`, 
 
 ## What to keep from the existing repository
 
+* `composer-require-checker.json` and `composer-unused.php`: the reusable CGL workflow runs both tools and reads these files from the root, so their symbol whitelists and exclusions stay
 * Additional `require` and `require-dev` entries, extra `autoload` entries, `keywords`, `bin`, `extra` and `type` in `composer.json`
 * Extra Composer scripts (`build:phar`, `demo`, `docs:*`, `test:integration`)
 * Project-specific rules and ignores in `phpstan.neon`, `rector.php` and `.php-cs-fixer.php`, and an existing `phpstan-baseline.neon`
@@ -27,7 +28,6 @@ For a repository with `.copier-answers.yml`: branch `chore/template-<version>`, 
 
 * `LICENSE` (replaced by `LICENSE.md`)
 * `phpunit.xml.dist` once `phpunit.xml` exists
-* `composer-require-checker.json` and `composer-unused.php`, the reusable CGL workflow covers both
 * Leftover caches (`.php-cs-fixer.cache`, `.phpunit.result.cache`), the template writes them to `.build/`
 
 ## Afterwards

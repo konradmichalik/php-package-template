@@ -86,6 +86,7 @@ author_name:
 
 author_email:
   type: str
+  help: Leave empty to omit the email from composer.json and the file headers
   default: hej@konradmichalik.dev
 
 copyright_year:
