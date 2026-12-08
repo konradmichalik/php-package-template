@@ -15,9 +15,11 @@ For a repository with `.copier-answers.yml`: branch `chore/template-<version>`, 
 ## What to keep from the existing repository
 
 * `composer-require-checker.json` and `composer-unused.php`: the reusable CGL workflow runs both tools and reads these files from the root, so their symbol whitelists and exclusions stay
-* Additional `require` and `require-dev` entries, extra `autoload` entries, `keywords`, `bin`, `extra` and `type` in `composer.json`
+* Additional `require` and `require-dev` entries, extra `autoload` entries, `keywords`, `version`, `bin`, `extra` and `type` in `composer.json`. The template renders `type: library` and no `extra`, so Composer plugins (`composer-plugin`) and PHPStan extensions (`phpstan-extension`, `extra.phpstan.includes`) lose what makes them work until you restore it
+* The dev constraints of the package when it supports PHP 8.1: `armin/editorconfig-cli`, `konradmichalik/php-cs-fixer-preset` and PHPUnit 11 need PHP 8.2, so the template's constraints do not resolve with `config.platform.php` 8.1
+* `.editorconfig` exceptions for generated or vendored files (`package-lock.json`, test fixtures without a final newline), the template's `.editorconfig` has none
 * Extra Composer scripts (`build:phar`, `demo`, `docs:*`, `test:integration`)
-* Project-specific rules and ignores in `phpstan.neon`, `rector.php` and `.php-cs-fixer.php`, and an existing `phpstan-baseline.neon`
+* Project-specific rules and ignores in `phpstan.neon`, `rector.php` and `.php-cs-fixer.php`, and an existing `phpstan-baseline.neon`. Check that they still run with the tool versions of the template (Rector 2.9.3, `php-cs-fixer-preset` 0.4): removed options such as `strictBooleans` or `Rules\Set\Set` need migrating
 * A custom `tests.yml` (answer `own_tests: true`) and extra workflows such as `docs.yml`, `phar.yml` or `docker.yml`
 * `php-version` and other inputs of the reusable workflows
 * `.gitattributes` export-ignore entries for files the package really has (`MIGRATION.md`, `examples`)
@@ -27,7 +29,7 @@ For a repository with `.copier-answers.yml`: branch `chore/template-<version>`, 
 ## What to remove
 
 * `LICENSE` (replaced by `LICENSE.md`)
-* `phpunit.xml.dist` once `phpunit.xml` exists
+* `phpunit.xml.dist` once `phpunit.xml` exists. The same applies to `phpstan.neon.dist`: PHPStan prefers `phpstan.neon`, so a rendered file shadows the project's `.dist` and its excludes. Either delete the rendered file and keep the `.dist`, or move the project's content into `phpstan.neon`
 * Leftover caches (`.php-cs-fixer.cache`, `.phpunit.result.cache`), the template writes them to `.build/`
 
 ## Afterwards
@@ -35,6 +37,13 @@ For a repository with `.copier-answers.yml`: branch `chore/template-<version>`, 
 * Delete the `.gitkeep` files Copier created next to existing code in `src/` and `tests/`
 * If PHPUnit reports configuration or deprecation problems, fix the tests or report it, do not remove the strict flags silently
 * A committed `composer.lock` stays only if the package wants it. The template ignores it, remove the entry from `.gitignore` if the lock is meant to be tracked
+
+## Special cases
+
+* `konradmichalik/php-cs-fixer-preset` and `rector-preset` cannot require themselves: keep their own `composer.json` and do not take over the `require-dev` line for the package itself
+* A package without a `release.yml` (for example one that releases through a Phar workflow) gets the template's release workflow. Delete it if the package releases differently
+* Check the default branch first. The template assumes `main`, rename `master` with `git branch -m master main` before adopting
+* Start from a fresh `origin/<default branch>`, not from a stale local checkout
 
 ## Do not
 

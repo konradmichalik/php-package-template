@@ -98,7 +98,7 @@ copyright_year:
 
 php_min:
   type: str
-  help: Lowest supported PHP version
+  help: Lowest supported PHP version. 8.1 only if the package keeps its own dev constraints, the template's tools need PHP 8.2
   default: "8.2"
   choices: ["8.1", "8.2", "8.3", "8.4", "8.5"]
 
