@@ -60,3 +60,11 @@ Copier asks these questions on `copier copy`:
 |-------|---------------|
 | [Conventions](CONVENTIONS.md) | Layout, Composer scripts, workflows, PHP versions, licenses and test rules the template implements |
 | [Agent instructions](AGENTS.md) | How to adopt the template in an existing package |
+
+## 🧑‍💻 Contributing
+
+Please have a look at [`CONTRIBUTING.md`](CONTRIBUTING.md).
+
+## ⭐ License
+
+This project is licensed under [GPL-3.0-or-later](LICENSE.md).
