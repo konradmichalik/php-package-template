@@ -105,7 +105,11 @@ php_max:
   type: str
   help: Highest supported PHP version
   default: "8.6"
-  when: false
+  choices: ["8.1", "8.2", "8.3", "8.4", "8.5", "8.6"]
+  validator: >-
+    [% if php_max < php_min %]
+    Must not be lower than the lowest supported PHP version.
+    [% endif %]
 
 # --- Features -------------------------------------------------------------
 
