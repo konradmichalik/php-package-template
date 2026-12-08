@@ -27,7 +27,7 @@ Pull later changes into an existing package with `copier update`.
 |--------|--------|
 | `package_name`, `vendor`, `php_namespace`, `description` | Identity, README, `composer.json` |
 | `license` | `GPL-3.0-or-later`, `GPL-2.0-or-later` or `MIT`, renders the matching `LICENSE.md` |
-| `php_min` | Lowest supported PHP version, the highest is fixed in `copier.yml` |
+| `php_min`, `php_max` | Lowest and highest supported PHP version |
 | `cgl` | `false` drops PHP CS Fixer and the CGL workflow |
 | `rector` | `false` drops `rector.php` and the `migration` script |
 | `own_tests` | `true` drops `.github/workflows/tests.yml` for packages with their own matrix, Coveralls, Phar or Docker setup |
