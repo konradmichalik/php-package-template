@@ -11,7 +11,7 @@ Applies to `konradmichalik/*` PHP packages that are libraries, PHPStan extension
 ```
 src/        PSR-4 root
 tests/      PHPUnit tests, mirror src/
-docs/       optional Markdown documentation
+docs/       optional documentation by chapter, see Documentation
 .github/    workflows and issue templates (template-managed)
 ```
 
@@ -41,6 +41,12 @@ Every workflow is a thin caller of `konradmichalik/reusable-github-actions`, pin
 ## Licenses
 
 One of `GPL-3.0-or-later` (default), `GPL-2.0-or-later` or `MIT`, in `LICENSE.md`.
+
+## Documentation
+
+The standard is the repo-docs skill in [`konradmichalik/claude-repo-docs`](https://github.com/konradmichalik/claude-repo-docs): README and `docs/` for users, `CONTRIBUTING.md` for contributors, `docs/.concepts/` for the maintainer, a fixed chapter catalog, page patterns, and `scripts/check-docs`, which CI runs. It is not repeated here.
+
+The template ships `/docs export-ignore` in `.gitattributes`, the documentation rule in `CONTRIBUTING.md` and `AGENTS.md`, and `.github/pull_request_template.md` with the documentation checkbox. It does not create `docs/`: a package starts with the README alone and adds chapters when it needs them.
 
 ## Tests
 
