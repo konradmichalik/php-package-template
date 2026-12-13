@@ -37,6 +37,11 @@ CI runs the reusable `tests-php` workflow on the PHP versions in `.github/workfl
 [% endif %]- PHPStan at level `max` (`phpstan.neon`). Exceptions go below the marked line with a comment, a baseline is a last resort
 [% if rector %]- Rector migrates to the lowest supported PHP version (`rector.php`)
 [% endif %]
+## Documentation
+
+- Follows the repo-docs standard: README for users, `docs/` chapters (`usage`, `configuration`, `reference`, `extending`, `migration`, `background`) once the README is not enough, `CONTRIBUTING.md` for contributors, maintainer concepts in `docs/.concepts/` that nothing links to
+- When behaviour changes, update the README and affected `docs/` pages in the same pull request. With the repo-docs skill installed, run it in Sync mode before opening the pull request
+
 ## Git workflow
 
 - Branch from `main`, open a pull request
