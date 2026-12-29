@@ -32,7 +32,7 @@ Packages may add scripts (`build:phar`, `demo`), never rename these.
 
 ## Workflows
 
-Every workflow is a thin caller of `konradmichalik/reusable-github-actions`, pinned to a commit SHA with the release tag as comment. Renovate bumps the pin. Packages with a special setup set `own_tests` and keep their own `tests.yml`.
+Every workflow is a thin caller of `konradmichalik/reusable-github-actions`, pinned to a commit SHA with the release tag as comment. Renovate bumps the pin. Packages with a special setup set `own_tests` and keep their own `tests.yml`. `docs-check.yml` runs the repo-docs checker and markdownlint; it is not called `docs.yml` because packages with a documentation site already use that name.
 
 ## PHP versions
 
@@ -46,7 +46,7 @@ One of `GPL-3.0-or-later` (default), `GPL-2.0-or-later` or `MIT`, in `LICENSE.md
 
 The standard is the repo-docs skill in [`konradmichalik/claude-repo-docs`](https://github.com/konradmichalik/claude-repo-docs): README and `docs/` for users, `CONTRIBUTING.md` for contributors, `docs/.concepts/` for the maintainer, a fixed chapter catalog, page patterns, and `scripts/check-docs`, which CI runs. It is not repeated here.
 
-The template ships `/docs export-ignore` in `.gitattributes`, the documentation rule in `CONTRIBUTING.md` and `AGENTS.md`, and `.github/pull_request_template.md` with the documentation checkbox. It does not create `docs/`: a package starts with the README alone and adds chapters when it needs them.
+The template ships `/docs export-ignore` in `.gitattributes`, the documentation rule in `CONTRIBUTING.md` and `AGENTS.md`, `.github/pull_request_template.md` with the documentation checkbox, and `.github/workflows/docs-check.yml`, which reports findings as warnings until the package sets `warn-only: false`. It does not create `docs/`: a package starts with the README alone and adds chapters when it needs them.
 
 ## Tests
 
